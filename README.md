@@ -1,4 +1,5 @@
-I am 11 years old my first app i will try to make it to use livecontainer,trollstore on supported verions and apple id signing and certificate signing## Credits
+I am 11 years old my first app i will try to make it to use livecontainer,trollstore on supported verions and apple id signing and certificate signing
+## Credits
 - [xpn's blogpost: Restoring Dyld Memory Loading](https://blog.xpnsec.com/restoring-dyld-memory-loading)
 - [LinusHenze's CFastFind](https://github.com/pinauten/PatchfinderUtils/blob/master/Sources/CFastFind/CFastFind.c): [MIT license](https://github.com/pinauten/PatchfinderUtils/blob/master/LICENSE)
 - [litehook](https://github.com/opa334/litehook): [MIT license](https://github.com/opa334/litehook/blob/main/LICENSE)
