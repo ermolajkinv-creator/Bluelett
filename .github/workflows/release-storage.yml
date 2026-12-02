@@ -1,0 +1,32 @@
+name: Publish Bluelett storage update
+on:
+  push:
+    branches: [release/winter-storage]
+    paths: ['.github/workflows/release-storage.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=46859597269
+          source=$(gh run view "$run" --json headSha --jq .headSha)
+          git diff --exit-code "$source" HEAD -- . ':(exclude).github/workflows/release-storage.yml'
+          for i in {1..60}; do
+            state=$(gh run view "$run" --json status --jq .status)
+            if [[ "$state" = completed ]]; then break; fi
+            sleep 15
+          done
+          test "$(gh run view "$run" --json conclusion --jq .conclusion)" = success
+          gh run download "$run" -n LiveContainer.ipa -D "$RUNNER_TEMP/package"
+          cp "$RUNNER_TEMP/package/LiveContainer.ipa" "$RUNNER_TEMP/Bluelett.ipa"
+          unzip -tq "$RUNNER_TEMP/Bluelett.ipa"
+          gh release create winter-storage-v1 "$RUNNER_TEMP/Bluelett.ipa" --target "$source" --prerelease --latest=false --title 'Bluelett · хранилище' --notes 'Потяните список в разделе хранилища вниз, чтобы пересчитать размер приложений и контейнеров.'
